@@ -112,7 +112,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
           <div className="max-w-3xl">
             <span className="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
-              {t.hero.badge} • Demo Mode
+              {t.hero.badge}
             </span>
             <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               {t.hero.title}
