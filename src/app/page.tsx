@@ -28,20 +28,33 @@ export default function HomePage() {
   const [fulfillmentByShop, setFulfillmentByShop] = useState<Record<string, FulfillmentMethod>>({});
   const [checkoutSuccess, setCheckoutSuccess] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState<number | undefined>(undefined);
+  const [categories, setCategories] = useState(DEMO_CATEGORIES);
+  const [shops, setShops] = useState(DEMO_SHOPS);
 
   useEffect(() => {
     setNowMs(Date.now());
+    fetch('/api/catalog')
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data.categories) && data.categories.length > 0) {
+          setCategories(data.categories);
+        }
+        if (Array.isArray(data.shops) && data.shops.length > 0) {
+          setShops(data.shops);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const t = getDictionary(locale);
 
   const filteredShops = useMemo(() => {
-    return DEMO_SHOPS.filter((s) => {
+    return shops.filter((s) => {
       if (selectedCity !== 'All' && s.city !== selectedCity) return false;
       if (selectedCategory !== 'all' && s.category !== selectedCategory) return false;
       return true;
     });
-  }, [selectedCity, selectedCategory]);
+  }, [shops, selectedCity, selectedCategory]);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -88,12 +101,24 @@ export default function HomePage() {
     [cart, fulfillmentByShop]
   );
 
-  const handlePlaceDemoOrder = () => {
-    const parentId = `MM-${Date.now().toString().slice(-6)}`;
-    setCheckoutSuccess(
-      `Parent Order ${parentId} created with ${orderPreview.suborders.length} independent seller suborder(s) totaling ${formatINR(orderPreview.grandTotal)}.`
-    );
-    setCart([]);
+  const handlePlaceDemoOrder = async () => {
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: cart, fulfillmentByShop }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        const parentId = `MM-${Date.now().toString().slice(-6)}`;
+        setCheckoutSuccess(
+          `Parent Order ${parentId} created with ${data.parentOrder.suborderCount} independent seller suborder(s) totaling ${formatINR(data.parentOrder.grandTotal)}.`
+        );
+        setCart([]);
+      }
+    } catch {
+      setCheckoutSuccess('Could not reach order server. Please try again.');
+    }
   };
 
   return (
@@ -146,7 +171,7 @@ export default function HomePage() {
             >
               {locale === 'hi' ? 'सभी श्रेणियाँ' : 'All Categories'}
             </button>
-            {DEMO_CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat.slug}
                 type="button"

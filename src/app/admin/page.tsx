@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, MapPin, Plus } from 'lucide-react';
 import { DEMO_LOCATIONS, type GeoLocationNode } from '@/lib/demo-data';
@@ -9,23 +9,45 @@ export default function AdminDashboardPage() {
   const [locations, setLocations] = useState<GeoLocationNode[]>(DEMO_LOCATIONS);
   const [newCity, setNewCity] = useState('');
   const [newPin, setNewPin] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
-  const handleAddZone = (e: React.FormEvent) => {
+  useEffect(() => {
+    fetch('/api/catalog')
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data.locations) && data.locations.length > 0) {
+          setLocations(data.locations);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleAddZone = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCity.trim() || !newPin.trim()) return;
-    setLocations((prev) => [
-      ...prev,
-      {
-        id: `loc-${Date.now()}`,
-        state: 'Bihar',
-        district: 'Nalanda',
-        city: newCity.trim(),
-        postalCode: newPin.trim(),
-        isServiceable: true,
-      },
-    ]);
-    setNewCity('');
-    setNewPin('');
+    setSaving(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch('/api/admin/zones', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ city: newCity.trim(), postalCode: newPin.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMsg(data.error ?? 'Failed to add service area');
+      } else {
+        setLocations((prev) => [...prev, data]);
+        setNewCity('');
+        setNewPin('');
+        setStatusMsg(`Saved ${data.city} (${data.postalCode}) to Supabase!`);
+      }
+    } catch {
+      setStatusMsg('Network error while saving service area');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -71,12 +93,16 @@ export default function AdminDashboardPage() {
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+              disabled={saving}
+              className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" />
-              Add Service Area
+              {saving ? 'Saving...' : 'Add Service Area'}
             </button>
           </form>
+          {statusMsg && (
+            <p className="text-xs font-medium text-emerald-700">{statusMsg}</p>
+          )}
 
           <div className="grid gap-2 sm:grid-cols-3">
             {locations.map((loc) => (
