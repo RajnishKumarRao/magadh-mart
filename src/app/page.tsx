@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search, Star, Clock, CheckCircle2, X, ShoppingBag, Truck, Store } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { getDictionary, type Locale } from '@/lib/i18n/dictionaries';
@@ -27,6 +27,11 @@ export default function HomePage() {
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [fulfillmentByShop, setFulfillmentByShop] = useState<Record<string, FulfillmentMethod>>({});
   const [checkoutSuccess, setCheckoutSuccess] = useState<string | null>(null);
+  const [nowMs, setNowMs] = useState<number | undefined>(undefined);
+
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
 
   const t = getDictionary(locale);
 
@@ -234,7 +239,7 @@ export default function HomePage() {
                         {t.product.compareOffers} ({product.offers.length})
                       </div>
                       {product.offers.map((offer) => {
-                        const freshness = getFreshnessLevel(offer.stockUpdatedAt);
+                        const freshness = getFreshnessLevel(offer.stockUpdatedAt, 3, 14, nowMs);
                         return (
                           <div
                             key={offer.sellerProductId}

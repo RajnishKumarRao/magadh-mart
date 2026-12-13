@@ -36,10 +36,12 @@ export type FreshnessLevel = 'recent' | 'days_ago' | 'outdated';
 export function getFreshnessLevel(
   isoDate: string | Date,
   recentMaxDays = 3,
-  outdatedMinDays = 14
+  outdatedMinDays = 14,
+  nowMs?: number
 ): FreshnessLevel {
+  if (nowMs === undefined) return 'recent';
   const updated = typeof isoDate === 'string' ? new Date(isoDate).getTime() : isoDate.getTime();
-  const diffDays = (Date.now() - updated) / (1000 * 60 * 60 * 24);
+  const diffDays = (nowMs - updated) / (1000 * 60 * 60 * 24);
   if (diffDays <= recentMaxDays) return 'recent';
   if (diffDays < outdatedMinDays) return 'days_ago';
   return 'outdated';
