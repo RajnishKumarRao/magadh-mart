@@ -80,8 +80,8 @@ export const DEMO_CATEGORIES = [
 export const DEMO_SHOPS: DemoShop[] = [
   {
     id: 'shop-1',
-    name: 'Navin Kirana & General Store',
-    slug: 'navin-kirana-rahui',
+    name: 'Rahui Kirana & General Store',
+    slug: 'rahui-kirana-store',
     category: 'grocery',
     city: 'Rahui',
     postalCode: '803119',
@@ -167,7 +167,7 @@ export const DEMO_CENTRAL_PRODUCTS: DemoCentralProduct[] = [
       {
         sellerProductId: 'sp-1001-a',
         shopId: 'shop-1',
-        shopName: 'Navin Kirana & General Store',
+        shopName: 'Rahui Kirana & General Store',
         shopCity: 'Rahui',
         mrp: 165,
         sellingPrice: 145,
