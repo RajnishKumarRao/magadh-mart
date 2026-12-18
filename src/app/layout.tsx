@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Naveen Mart — Rahui Bazar',
-  description: 'Hyperlocal multi-vendor marketplace for Rahui Bazar and nearby local shops.',
+  title: 'Navine Mart — राहुल बाजार',
+  description: 'Hyperlocal multi-vendor marketplace for local shops.',
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
