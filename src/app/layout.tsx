@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Navine Mart — रहुई बाजार',
+  title: 'Navin Mart — रहुई बाजार',
   description: 'Hyperlocal multi-vendor marketplace for local shops.',
 };
 

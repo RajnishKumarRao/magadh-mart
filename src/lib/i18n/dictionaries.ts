@@ -3,7 +3,7 @@ export type Locale = 'en' | 'hi';
 export const dictionaries = {
   en: {
     brand: {
-      name: 'NAVINE MART',
+      name: 'NAVIN MART',
       tagline: 'रहुई बाजार',
     },
     nav: {
