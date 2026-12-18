@@ -4,7 +4,7 @@ export const dictionaries = {
   en: {
     brand: {
       name: 'NAVINE MART',
-      tagline: 'राहुल बाजार',
+      tagline: 'रहुई बाजार',
     },
     nav: {
       home: 'Home',
@@ -49,7 +49,7 @@ export const dictionaries = {
   hi: {
     brand: {
       name: 'नवीन मार्ट',
-      tagline: 'राहुल बाजार',
+      tagline: 'रहुई बाजार',
     },
     nav: {
       home: 'होम',
