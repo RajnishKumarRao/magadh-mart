@@ -3,8 +3,8 @@ export type Locale = 'en' | 'hi';
 export const dictionaries = {
   en: {
     brand: {
-      name: 'MAGADH MART',
-      tagline: 'Apne Shehar Ki Apni Dukaan',
+      name: 'NAVEEN MART',
+      tagline: 'Rahui Bazar',
     },
     nav: {
       home: 'Home',
@@ -48,8 +48,8 @@ export const dictionaries = {
   },
   hi: {
     brand: {
-      name: 'मगध मार्ट',
-      tagline: 'अपने शहर की अपनी दुकान',
+      name: 'नवीन मार्ट',
+      tagline: 'रहुई बाजार',
     },
     nav: {
       home: 'होम',
