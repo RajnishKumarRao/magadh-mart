@@ -39,7 +39,7 @@ export function Navbar({
             <div className="text-lg font-bold tracking-tight text-slate-900 leading-none">
               {t.brand.name}
             </div>
-            <div className="text-[11px] font-medium text-amber-700 mt-0.5">
+            <div className="text-[11px] font-medium text-slate-600 mt-0.5">
               {t.brand.tagline}
             </div>
           </div>
