@@ -4,7 +4,7 @@ export const dictionaries = {
   en: {
     brand: {
       name: 'NAVIN MART',
-      tagline: 'Founder: Rajnish Sarkar | CEO: Navin Razz',
+      tagline: 'Founder: Rajnish Sarkar CEO: Navin Razz',
     },
     nav: {
       home: 'Home',
@@ -49,7 +49,7 @@ export const dictionaries = {
   hi: {
     brand: {
       name: 'नवीन मार्ट',
-      tagline: 'Founder: Rajnish Sarkar | CEO: Navin Razz',
+      tagline: 'Founder: Rajnish Sarkar CEO: Navin Razz',
     },
     nav: {
       home: 'होम',
