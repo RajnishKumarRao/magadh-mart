@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Navin Mart — रहुई बाजार',
+  title: 'Navin Mart — Founder: Rajnish Sarkar | CEO: Navin Razz',
   description: 'Hyperlocal multi-vendor marketplace for local shops.',
 };
 
